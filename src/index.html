@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agro IA - Classificador de Folhas</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h2>🌿 Agro IA</h2>
+        <p>Sistema de Detecção: Doente vs Saudável</p>
+      </header>
+
+      <div class="card">
+        <div class="step">
+          <p class="step-title">1. Inicialização</p>
+          <button
+            class="btn btn-primary"
+            id="btnLoad"
+            type="button"
+            onclick="loadModel()"
+          >
+            Carregar Modelo IA
+          </button>
+          <div id="status" class="status-badge status-pending">
+            Modelo não carregado
+          </div>
+        </div>
+
+        <div class="step">
+          <p class="step-title">2. Análise de Imagem</p>
+          <label
+            for="imageUpload"
+            class="btn btn-outline"
+            id="labelUpload"
+            style="pointer-events: none; opacity: 0.6"
+          >
+            📸 Fazer Upload da Folha
+          </label>
+          <input
+            type="file"
+            id="imageUpload"
+            accept="image/*"
+            disabled
+            onchange="predictImage(event)"
+          />
+
+          <div class="image-container">
+            <img
+              id="image-preview"
+              style="display: none"
+              alt="Preview da imagem"
+            />
+          </div>
+
+          <div id="label-container" class="result-box">
+            <h3 id="result-text">Aguardando imagem...</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="history-header">
+          <h3>Histórico de Análises</h3>
+          <button
+            class="btn btn-secondary btn-sm"
+            type="button"
+            onclick="exportCSV()"
+            id="btnExport"
+            disabled
+          >
+            📥 Exportar (.CSV)
+          </button>
+        </div>
+        <div id="history-log" class="result-log">
+          <p class="empty-state">Nenhuma imagem analisada ainda.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
