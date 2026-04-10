@@ -2,6 +2,27 @@ const URL = 'https://teachablemachine.withgoogle.com/models/WeoVHFjrQ/';
 let model, maxPredictions;
 let scanHistory = [];
 
+// Inicializar DataManager quando página carrega
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    await dataManager.init();
+    console.log('✓ Sistema de persistência iniciado');
+    
+    // Carregar histórico do banco de dados
+    const analises = dataManager.getAllAnalises();
+    if (analises.length > 0) {
+      scanHistory = analises.map(a => ({
+        imagem: a.nomeArquivo,
+        categoria: a.categoria,
+        acuracia: a.confianca
+      }));
+      atualizarHistorico();
+    }
+  } catch (error) {
+    console.error('Erro ao inicializar DataManager:', error);
+  }
+});
+
 async function loadModel() {
   const statusEl = document.getElementById('status');
   statusEl.innerText = 'Carregando...';
@@ -66,6 +87,19 @@ async function predictImage(event) {
       acuracia: acuracia + '%',
     });
 
+    // Persistir análise no banco de dados
+    try {
+      await dataManager.addAnalise({
+        nomeArquivo: file.name,
+        categoria: classDetectada,
+        acuracia: parseFloat(acuracia) / 100,
+        confianca: acuracia + '%'
+      });
+      console.log('✓ Análise persistida com sucesso');
+    } catch (error) {
+      console.error('Erro ao persistir análise:', error);
+    }
+
     atualizarHistorico();
     document.getElementById('btnExport').disabled = false;
   };
@@ -102,4 +136,31 @@ function exportCSV() {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
+}
+// FASE 2: Importar CSV
+async function importarCSV() {
+  try {
+    const resultado = await csvService.showImportDialog();
+    
+    const message = `
+✓ Arquivo processado
+  Válidas: ${resultado.validas.length}
+  Inválidas: ${resultado.invalidas.length}
+  
+Deseja importar os registros válidos?`;
+
+    if (confirm(message)) {
+      const importResult = await dataManager.importFromJSON(resultado.validas);
+      atualizarHistorico();
+      document.getElementById('btnExport').disabled = false;
+      alert(`✓ Importação concluída!\n  ${importResult.sucessos} registros importados`);
+    }
+  } catch (error) {
+    alert(`✗ Erro ao importar: ${error.message}`);
+  }
+}
+
+// FASE 3: Abrir Dashboard
+function abrirDashboard() {
+  window.location.href = 'pages/dashboard.html';
 }

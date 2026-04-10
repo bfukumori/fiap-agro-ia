@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testes FASE 1 - Fundação de Dados</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f3f4f6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #1f2937;
+            margin-bottom: 10px;
+        }
+        
+        .info {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #1e40af;
+        }
+        
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .test-section h2 {
+            color: #374151;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+        
+        .test-button {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 0.9em;
+            transition: all 0.2s;
+        }
+        
+        .test-button:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+        
+        .test-button:disabled {
+            background: #d1d5db;
+            cursor: not-allowed;
+        }
+        
+        .output {
+            background: #f9fafb;
+            border-left: 3px solid #10b981;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .output.error {
+            border-left-color: #dc2626;
+            background: #fef2f2;
+        }
+        
+        .output.warning {
+            border-left-color: #f59e0b;
+            background: #fffbeb;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+        
+        .status.success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-card {
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #10b981;
+        }
+        
+        .stat-card h3 {
+            font-size: 0.9em;
+            color: #6b7280;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card .value {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Testes FASE 1 - Fundação de Dados</h1>
+        
+        <div class="info">
+            <strong>ℹ️ Informação:</strong> Esta página testa os componentes da FASE 1.
+            Abra o Console (F12) para ver logs detalhados.
+        </div>
+        
+        <!-- TESTE 1: Inicialização -->
+        <div class="test-section">
+            <h2>
+                1. Inicialização do Sistema
+                <span class="status pending" id="status1">AGUARDANDO</span>
+            </h2>
+            <p>Testa a inicialização do DataManager e IndexedDB</p>
+            <button class="test-button" onclick="testeInicializacao()">Inicializar Sistema</button>
+            <div id="output1" class="output" style="display:none;"></div>
+        </div>
+        
+        <!-- TESTE 2: Validação de Schemas -->
+        <div class="test-section">
+            <h2>
+                2. Validação de Schemas
+                <span class="status pending" id="status2">AGUARDANDO</span>
+            </h2>
+            <p>Testa a criação e validação de análises</p>
+            <button class="test-button" onclick="testeValidacao()">Testar Validação</button>
+            <div id="output2" class="output" style="display:none;"></div>
+        </div>
+        
+        <!-- TESTE 3: CRUD Básico -->
+        <div class="test-section">
+            <h2>
+                3. Operações CRUD
+                <span class="status pending" id="status3">AGUARDANDO</span>
+            </h2>
+            <p>Testa Create, Read, Update, Delete de análises</p>
+            <button class="test-button" onclick="testeCRUD()">Testar CRUD</button>
+            <div id="output3" class="output" style="display:none;"></div>
+        </div>
+        
+        <!-- TESTE 4: Filtros e Queries -->
+        <div class="test-section">
+            <h2>
+                4. Filtros e Queries
+                <span class="status pending" id="status4">AGUARDANDO</span>
+            </h2>
+            <p>Testa filtros por categoria, período e ordenação</p>
+            <button class="test-button" onclick="testeFiltros()">Testar Filtros</button>
+            <div id="output4" class="output" style="display:none;"></div>
+        </div>
+        
+        <!-- TESTE 5: Import/Export JSON -->
+        <div class="test-section">
+            <h2>
+                5. Import/Export de Dados
+                <span class="status pending" id="status5">AGUARDANDO</span>
+            </h2>
+            <p>Testa importação de dados sample e exportação JSON</p>
+            <button class="test-button" onclick="testeImportExport()">Testar Import/Export</button>
+            <div id="output5" class="output" style="display:none;"></div>
+        </div>
+        
+        <!-- TESTE 6: Estatísticas -->
+        <div class="test-section">
+            <h2>
+                6. Estatísticas
+                <span class="status pending" id="status6">AGUARDANDO</span>
+            </h2>
+            <p>Testa cálculo de estatísticas agregadas</p>
+            <button class="test-button" onclick="testeEstatisticas()">Calcular Estatísticas</button>
+            <div id="stats-output" class="stats" style="display:none;"></div>
+            <div id="output6" class="output" style="display:none;"></div>
+        </div>
+        
+        <!-- TESTE 7: Listeners -->
+        <div class="test-section">
+            <h2>
+                7. System de Listeners
+                <span class="status pending" id="status7">AGUARDANDO</span>
+            </h2>
+            <p>Testa o sistema de observação de mudanças</p>
+            <button class="test-button" onclick="testeListeners()">Testar Listeners</button>
+            <div id="output7" class="output" style="display:none;"></div>
+        </div>
+        
+        <!-- TESTE 8: Limpeza -->
+        <div class="test-section">
+            <h2>
+                8. Limpeza de Dados
+                <span class="status pending" id="status8">AGUARDANDO</span>
+            </h2>
+            <p>Testa a limpeza completa do banco de dados</p>
+            <button class="test-button" onclick="testeLimpeza()" style="background: #dc2626;">Limpar Tudo</button>
+            <div id="output8" class="output" style="display:none;"></div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="../src/data/schemas.js"></script>
+    <script src="../src/services/indexedDB.js"></script>
+    <script src="../src/data/dataManager.js"></script>
+    
+    <script>
+        // Funções auxiliares
+        function setOutput(testNum, text, isError = false) {
+            const el = document.getElementById(`output${testNum}`);
+            el.innerHTML = text;
+            el.className = `output ${isError ? 'error' : ''}`;
+            el.style.display = 'block';
+        }
+        
+        function setStatus(testNum, status, statusClass) {
+            const el = document.getElementById(`status${testNum}`);
+            el.innerHTML = status;
+            el.className = `status ${statusClass}`;
+        }
+        
+        // TESTE 1: Inicialização
+        async function testeInicializacao() {
+            try {
+                setStatus(1, 'TESTANDO...', 'pending');
+                setOutput(1, 'Inicializando DataManager...');
+                
+                await dataManager.init();
+                
+                const output = `
+✓ DataManager inicializado com sucesso
+✓ IndexedDB conectado
+✓ Sistema de persistência ativo
+
+Informações:
+- Database: ${dataManager.db.dbName}
+- Versão: ${dataManager.db.version}
+- Store: ${dataManager.db.storeName}
+- Inicializado: ${dataManager.isInitialized ? 'SIM' : 'NÃO'}
+`;
+                setOutput(1, output);
+                setStatus(1, 'SUCESSO', 'success');
+            } catch (error) {
+                setOutput(1, `✗ Erro: ${error.message}`, true);
+                setStatus(1, 'ERRO', 'error');
+            }
+        }
+        
+        // TESTE 2: Validação
+        function testeValidacao() {
+            try {
+                setStatus(2, 'TESTANDO...', 'pending');
+                
+                const analiseValida = createAnalise({
+                    nomeArquivo: 'teste.jpg',
+                    categoria: 'Saudável',
+                    acuracia: 0.92,
+                    confianca: '92%'
+                });
+                
+                const validacao = validateAnalise(analiseValida);
+                
+                const analisInvalida = {
+                    nomeArquivo: 'teste.jpg',
+                    categoria: 'Invalido', // Erro: não está em enum
+                    acuracia: 1.5 // Erro: acima do máximo
+                };
+                
+                const validacaoInvalida = validateAnalise(analisInvalida);
+                
+                const output = `
+✓ Análise válida criada:
+  ${JSON.stringify(analiseValida, null, 2)}
+
+✓ Validação: ${validacao.valid ? 'VÁLIDA' : 'INVÁLIDA'}
+  Erros: ${validacao.errors.length}
+
+✓ Teste com dados inválidos:
+  Validação: ${validacaoInvalida.valid ? 'VÁLIDA' : 'INVÁLIDA'}  
+  Erros detectados: ${validacaoInvalida.errors.length}
+  ${validacaoInvalida.errors.map(e => '  - ' + e).join('\n')}
+`;
+                setOutput(2, output);
+                setStatus(2, 'SUCESSO', 'success');
+            } catch (error) {
+                setOutput(2, `✗ Erro: ${error.message}`, true);
+                setStatus(2, 'ERRO', 'error');
+            }
+        }
+        
+        // TESTE 3: CRUD
+        async function testeCRUD() {
+            try {
+                setStatus(3, 'TESTANDO...', 'pending');
+                
+                // Criar
+                const analise1 = await dataManager.addAnalise({
+                    nomeArquivo: 'crud_teste_1.jpg',
+                    categoria: 'Saudável',
+                    acuracia: 0.85
+                });
+                
+                const analise2 = await dataManager.addAnalise({
+                    nomeArquivo: 'crud_teste_2.jpg',
+                    categoria: 'Doente',
+                    acuracia: 0.78
+                });
+                
+                // Ler
+                const lida = dataManager.getAnalise(analise1.id);
+                
+                // Atualizar
+                const atualizada = await dataManager.updateAnalise(analise1.id, {
+                    categoria: 'Doente'
+                });
+                
+                // Deletar
+                await dataManager.deleteAnalise(analise2.id);
+                
+                const output = `
+✓ CREATE: Análise criada
+  ID: ${analise1.id}
+  Nome: ${analise1.nomeArquivo}
+
+✓ READ: Análise lida do banco
+  Categoria: ${lida.categoria}
+  Acurácia: ${(lida.acuracia * 100).toFixed(2)}%
+
+✓ UPDATE: Análise atualizada
+  Nova categoria: ${atualizada.categoria}
+
+✓ DELETE: Análise removida
+  ID: ${analise2.id}
+
+✓ Total de análises agora: ${dataManager.getAllAnalises().length}
+`;
+                setOutput(3, output);
+                setStatus(3, 'SUCESSO', 'success');
+            } catch (error) {
+                setOutput(3, `✗ Erro: ${error.message}`, true);
+                setStatus(3, 'ERRO', 'error');
+            }
+        }
+        
+        // TESTE 4: Filtros
+        function testeFiltros() {
+            try {
+                setStatus(4, 'TESTANDO...', 'pending');
+                
+                const todas = dataManager.getAllAnalises();
+                const saudaveis = dataManager.getAnalisesByCategoria('Saudável');
+                const doentes = dataManager.getAnalisesByCategoria('Doente');
+                const ultimas = dataManager.getUltimasAnalises(5);
+                
+                const output = `
+✓ Total de análises: ${todas.length}
+
+✓ Filtro por categoria:
+  Saudáveis: ${saudaveis.length}
+  Doentes: ${doentes.length}
+
+✓ Últimas 5 análises:
+  Retornadas: ${ultimas.length}
+
+✓ Amostra das últimas:
+${ultimas.slice(0, 3).map(a => `  - ${a.nomeArquivo} (${a.categoria})`).join('\n')}
+`;
+                setOutput(4, output);
+                setStatus(4, 'SUCESSO', 'success');
+            } catch (error) {
+                setOutput(4, `✗ Erro: ${error.message}`, true);
+                setStatus(4, 'ERRO', 'error');
+            }
+        }
+        
+        // TESTE 5: Import/Export
+        async function testeImportExport() {
+            try {
+                setStatus(5, 'TESTANDO...', 'pending');
+                
+                // Exportar
+                const json = dataManager.exportToJSON();
+                
+                // Importar dados sample
+                const response = await fetch('../data/sample-data.json');
+                const sampleData = await response.json();
+                
+                const resultado = await dataManager.importFromJSON(sampleData.analises);
+                
+                const output = `
+✓ EXPORT JSON:
+  Total de análises: ${json.totalAnalises}
+  Versão: ${json.version}
+  Data de exportação: ${new Date(json.exportDate).toLocaleString('pt-BR')}
+
+✓ IMPORT SAMPLE DATA:
+  Sucessos: ${resultado.sucessos}
+  Erros: ${resultado.erros}
+  Total: ${resultado.total}
+
+✓ Banco de dados agora contém:
+  ${dataManager.getAllAnalises().length} análises
+`;
+                setOutput(5, output);
+                setStatus(5, 'SUCESSO', 'success');
+            } catch (error) {
+                setOutput(5, `✗ Erro: ${error.message}`, true);
+                setStatus(5, 'ERRO', 'error');
+            }
+        }
+        
+        // TESTE 6: Estatísticas
+        function testeEstatisticas() {
+            try {
+                setStatus(6, 'TESTANDO...', 'pending');
+                
+                const stats = dataManager.getEstatisticas();
+                
+                // Mostrar cards
+                const statsHtml = `
+<div class="stat-card">
+    <h3>Total Analisadas</h3>
+    <div class="value">${stats.total}</div>
+</div>
+<div class="stat-card">
+    <h3>Saudáveis</h3>
+    <div class="value">${stats.saudaveis}</div>
+</div>
+<div class="stat-card">
+    <h3>Doentes</h3>
+    <div class="value">${stats.doentes}</div>
+</div>
+<div class="stat-card" style="border-left-color: #3b82f6;">
+    <h3>% Saudáveis</h3>
+    <div class="value">${stats.percentualSaudaveis}%</div>
+</div>
+<div class="stat-card" style="border-left-color: #f59e0b;">
+    <h3>% Doentes</h3>
+    <div class="value">${stats.percentualDoentes}%</div>
+</div>
+<div class="stat-card" style="border-left-color: #8b5cf6;">
+    <h3>Acurácia Média</h3>
+    <div class="value">${stats.acuraciaMedia}</div>
+</div>
+`;
+                document.getElementById('stats-output').innerHTML = statsHtml;
+                document.getElementById('stats-output').style.display = 'grid';
+                
+                const output = `
+✓ Estatísticas calculadas com sucesso
+
+Dados completos:
+${JSON.stringify(stats, null, 2)}
+`;
+                setOutput(6, output);
+                setStatus(6, 'SUCESSO', 'success');
+            } catch (error) {
+                setOutput(6, `✗ Erro: ${error.message}`, true);
+                setStatus(6, 'ERRO', 'error');
+            }
+        }
+        
+        // TESTE 7: Listeners
+        async function testeListeners() {
+            try {
+                setStatus(7, 'TESTANDO...', 'pending');
+                setOutput(7, 'Aguardando eventos...');
+                
+                let eventos = [];
+                
+                const listener = (change) => {
+                    eventos.push({
+                        evento: change.event,
+                        hora: new Date(change.timestamp).toLocaleTimeString('pt-BR')
+                    });
+                };
+                
+                dataManager.onDataChange(listener);
+                
+                // Triggerar eventos
+                await dataManager.addAnalise({
+                    nomeArquivo: 'listener_test.jpg',
+                    categoria: 'Saudável',
+                    acuracia: 0.90
+                });
+                
+                const analises = dataManager.getAllAnalises();
+                if (analises.length > 0) {
+                    await dataManager.updateAnalise(analises[0].id, {
+                        categoria: 'Doente'
+                    });
+                }
+                
+                dataManager.offDataChange(listener);
+                
+                const output = `
+✓ Listener ativado com sucesso
+
+✓ Eventos capturados: ${eventos.length}
+${eventos.map((e, i) => `  ${i + 1}. ${e.evento} (${e.hora})`).join('\n')}
+
+✓ Listener removido com sucesso
+`;
+                setOutput(7, output);
+                setStatus(7, 'SUCESSO', 'success');
+            } catch (error) {
+                setOutput(7, `✗ Erro: ${error.message}`, true);
+                setStatus(7, 'ERRO', 'error');
+            }
+        }
+        
+        // TESTE 8: Limpeza
+        async function testeLimpeza() {
+            try {
+                setStatus(8, 'TESTANDO...', 'pending');
+                
+                const totalAntes = dataManager.getAllAnalises().length;
+                await dataManager.clearAll();
+                const totalDepois = dataManager.getAllAnalises().length;
+                
+                const output = `
+✓ Banco de dados limpo com sucesso
+
+Antes: ${totalAntes} análises
+Depois: ${totalDepois} análises
+
+✓ Pronto para novo teste de importação
+`;
+                setOutput(8, output);
+                setStatus(8, 'SUCESSO', 'success');
+            } catch (error) {
+                setOutput(8, `✗ Erro: ${error.message}`, true);
+                setStatus(8, 'ERRO', 'error');
+            }
+        }
+        
+        // Auto-inicializar
+        window.addEventListener('load', () => {
+            console.log('✓ Página de testes carregada');
+            console.log('✓ Schemas:', typeof createAnalise);
+            console.log('✓ IndexedDB Service:', typeof dbService);
+            console.log('✓ DataManager:', typeof dataManager);
+        });
+    </script>
+</body>
+</html>

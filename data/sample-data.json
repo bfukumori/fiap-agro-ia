@@ -1,0 +1,107 @@
+{
+  "metadata": {
+    "exportDate": "2026-04-09T14:30:00Z",
+    "version": "1.0",
+    "descricao": "Dados de simulação para testes da FASE 1 - Fundação de Dados"
+  },
+  "analises": [
+    {
+      "id": "img_20260409_001",
+      "timestamp": "2026-04-09T10:15:00Z",
+      "nomeArquivo": "folha_soja_001.jpg",
+      "categoria": "Saudável",
+      "acuracia": 0.9215,
+      "confianca": "92.15%",
+      "cultura": "Soja"
+    },
+    {
+      "id": "img_20260409_002",
+      "timestamp": "2026-04-09T10:30:00Z",
+      "nomeArquivo": "folha_soja_002.jpg",
+      "categoria": "Doente",
+      "acuracia": 0.8763,
+      "confianca": "87.63%",
+      "cultura": "Soja"
+    },
+    {
+      "id": "img_20260409_003",
+      "timestamp": "2026-04-09T10:45:00Z",
+      "nomeArquivo": "folha_milho_001.jpg",
+      "categoria": "Saudável",
+      "acuracia": 0.8945,
+      "confianca": "89.45%",
+      "cultura": "Milho"
+    },
+    {
+      "id": "img_20260409_004",
+      "timestamp": "2026-04-09T11:00:00Z",
+      "nomeArquivo": "folha_soja_003.jpg",
+      "categoria": "Doente",
+      "acuracia": 0.8523,
+      "confianca": "85.23%",
+      "cultura": "Soja"
+    },
+    {
+      "id": "img_20260409_005",
+      "timestamp": "2026-04-09T11:15:00Z",
+      "nomeArquivo": "folha_milho_002.jpg",
+      "categoria": "Saudável",
+      "acuracia": 0.9102,
+      "confianca": "91.02%",
+      "cultura": "Milho"
+    },
+    {
+      "id": "img_20260409_006",
+      "timestamp": "2026-04-09T11:30:00Z",
+      "nomeArquivo": "folha_feijao_001.jpg",
+      "categoria": "Doente",
+      "acuracia": 0.7834,
+      "confianca": "78.34%",
+      "cultura": "Feijão"
+    },
+    {
+      "id": "img_20260409_007",
+      "timestamp": "2026-04-09T12:00:00Z",
+      "nomeArquivo": "folha_soja_004.jpg",
+      "categoria": "Saudável",
+      "acuracia": 0.9341,
+      "confianca": "93.41%",
+      "cultura": "Soja"
+    },
+    {
+      "id": "img_20260409_008",
+      "timestamp": "2026-04-09T12:15:00Z",
+      "nomeArquivo": "folha_milho_003.jpg",
+      "categoria": "Saudável",
+      "acuracia": 0.8756,
+      "confianca": "87.56%",
+      "cultura": "Milho"
+    },
+    {
+      "id": "img_20260409_009",
+      "timestamp": "2026-04-09T12:30:00Z",
+      "nomeArquivo": "folha_feijao_002.jpg",
+      "categoria": "Doente",
+      "acuracia": 0.8234,
+      "confianca": "82.34%",
+      "cultura": "Feijão"
+    },
+    {
+      "id": "img_20260409_010",
+      "timestamp": "2026-04-09T13:00:00Z",
+      "nomeArquivo": "folha_soja_005.jpg",
+      "categoria": "Saudável",
+      "acuracia": 0.8923,
+      "confianca": "89.23%",
+      "cultura": "Soja"
+    }
+  ],
+  "estatisticas": {
+    "totalAnalisadas": 10,
+    "saudaveis": 6,
+    "doentes": 4,
+    "percentualSaudaveis": "60%",
+    "percentualDoentes": "40%",
+    "acuraciaMedia": "87.84%"
+  }
+}

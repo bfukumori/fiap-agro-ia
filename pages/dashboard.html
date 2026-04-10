@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Agro IA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3/dist/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            color: #1f2937;
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #6b7280;
+            font-size: 0.95em;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.2s;
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .nav-btn:hover,
+        .nav-btn.active {
+            background: #10b981;
+            color: white;
+        }
+
+        /* KPI Cards */
+        .kpi-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-left: 4px solid #10b981;
+        }
+
+        .kpi-card.danger {
+            border-left-color: #dc2626;
+        }
+
+        .kpi-card.warning {
+            border-left-color: #f59e0b;
+        }
+
+        .kpi-card.info {
+            border-left-color: #3b82f6;
+        }
+
+        .kpi-title {
+            color: #6b7280;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .kpi-value {
+            font-size: 2em;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 5px;
+        }
+
+        .kpi-subtext {
+            font-size: 0.8em;
+            color: #9ca3af;
+        }
+
+        /* Charts Grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .chart-title {
+            color: #1f2937;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        canvas {
+            max-height: 300px;
+        }
+
+        /* Table */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .table-title {
+            padding: 20px;
+            color: #1f2937;
+            font-weight: 600;
+            font-size: 1.1em;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f9fafb;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            color: #6b7280;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 15px;
+            border-top: 1px solid #e5e7eb;
+            color: #374151;
+            font-size: 0.9em;
+        }
+
+        tbody tr:hover {
+            background: #f9fafb;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .status-health {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-sick {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Filters */
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-group label {
+            color: #6b7280;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9em;
+        }
+
+        .filter-group input:focus,
+        .filter-group select:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 1.3em;
+            }
+
+            .kpi-value {
+                font-size: 1.5em;
+            }
+
+            nav {
+                flex-direction: column;
+            }
+
+            .nav-btn {
+                width: 100%;
+            }
+
+            table {
+                font-size: 0.8em;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #9ca3af;
+        }
+
+        .empty-state h2 {
+            color: #6b7280;
+            margin-bottom: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #10b981;
+        }
+
+        .spinner {
+            display: inline-block;
+            border: 4px solid #e5e7eb;
+            border-top-color: #10b981;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>📊 Dashboard Agro IA</h1>
+            <p>Visualização de análises e estatísticas de plantas</p>
+            <nav>
+                <button class="nav-btn active" onclick="mostrarSecao('dashboard')">Dashboard</button>
+                <button class="nav-btn" onclick="mostrarSecao('analises')">Análises</button>
+                <button class="nav-btn" onclick="mostrarSecao('import')">Importar</button>
+                <button class="nav-btn" onclick="exportarCSV()">Exportar CSV</button>
+                <button class="nav-btn" onclick="voltar()">← Voltar</button>
+            </nav>
+        </header>
+
+        <!-- Stats KPIs -->
+        <div id="kpiContainer" class="kpi-container" style="display: none;">
+            <div class="kpi-card">
+                <div class="kpi-title">Total Analisadas</div>
+                <div class="kpi-value" id="kpiTotal">0</div>
+                <div class="kpi-subtext">imagens</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">Saúde Geral</div>
+                <div class="kpi-value" id="kpiSaude">0%</div>
+                <div class="kpi-subtext" id="kpiSaudeText">Saudáveis</div>
+            </div>
+            <div class="kpi-card warning">
+                <div class="kpi-title">Acurácia Média</div>
+                <div class="kpi-value" id="kpiAccuracy">0%</div>
+                <div class="kpi-subtext">modelo</div>
+            </div>
+            <div class="kpi-card danger">
+                <div class="kpi-title">Casos Graves</div>
+                <div class="kpi-value" id="kpiDoentes">0</div>
+                <div class="kpi-subtext">imagens doentes</div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div id="chartsSection" style="display: none;">
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-title">📈 Distribuição Saúde</div>
+                    <canvas id="pieChart" height="300"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">🌾 Análises por Cultura</div>
+                    <canvas id="cultureChart" height="300"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">📅 Evolução Temporal</div>
+                    <canvas id="timelineChart" height="300"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">🎯 Acurácia por Categoria</div>
+                    <canvas id="accuracyChart" height="300"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">🎨 Distribuição Radar</div>
+                    <canvas id="radarChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div id="tableSection" class="table-container" style="display: none;">
+            <div class="table-title">📋 Ultimas Análises</div>
+            <table id="analisesTable">
+                <thead>
+                    <tr>
+                        <th>Data/Hora</th>
+                        <th>Imagem</th>
+                        <th>Categoria</th>
+                        <th>Acurácia</th>
+                        <th>Cultura</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaBody">
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: #9ca3af;">Carregando...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Import Section -->
+        <div id="importSection" style="display: none;">
+            <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <h2 style="color: #1f2937; margin-bottom: 20px;">📥 Importar Dados CSV</h2>
+                <p style="color: #6b7280; margin-bottom: 20px;">Selecione um arquivo CSV para importar análises em lote.</p>
+                <button class="btn btn-primary" onclick="abrirImportCSV()" style="font-size: 1em; padding: 12px 24px;">
+                    📁 Selecionar Arquivo CSV
+                </button>
+                <div id="importProgressDiv" style="display: none; margin-top: 20px;">
+                    <div style="background: #f3f4f6; padding: 15px; border-radius: 6px;">
+                        <p style="margin: 5px 0;">✓ Linhas válidas: <span id="validCount">0</span></p>
+                        <p style="margin: 5px 0;">✗ Linhas inválidas: <span id="invalidCount">0</span></p>
+                        <button class="btn btn-primary" onclick="confirmarImportCSV()" style="margin-top: 15px;">
+                            Confirmar Importação
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state">
+            <h2>📭 Nenhuma análise encontrada</h2>
+            <p>Volte para a página principal e analise algumas imagens para começar.</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../src/data/schemas.js"></script>
+    <script src="../src/services/indexedDB.js"></script>
+    <script src="../src/data/dataManager.js"></script>
+    <script src="../src/utils/formatters.js"></script>
+    <script src="../src/components/charts.js"></script>
+    <script src="../src/components/filters.js"></script>
+    <script src="../src/components/imageGallery.js"></script>
+    <script src="../src/data/csvService.js"></script>
+
+    <script>
+        let csvResultadoImport = null;
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                await dataManager.init();
+                await atualizarDashboard();
+                
+                // Observar mudanças
+                dataManager.onDataChange((change) => {
+                    atualizarDashboard();
+                });
+            } catch (error) {
+                console.error('Erro ao inicializar:', error);
+            }
+        });
+
+        // Atualizar dashboard
+        async function atualizarDashboard() {
+            const analises = dataManager.getAllAnalises();
+            const stats = dataManager.getEstatisticas();
+
+            if (analises.length === 0) {
+                document.getElementById('emptyState').style.display = 'block';
+                document.getElementById('kpiContainer').style.display = 'none';
+                document.getElementById('chartsSection').style.display = 'none';
+                document.getElementById('tableSection').style.display = 'none';
+                return;
+            }
+
+            document.getElementById('emptyState').style.display = 'none';
+            document.getElementById('kpiContainer').style.display = 'grid';
+            document.getElementById('chartsSection').style.display = 'block';
+            document.getElementById('tableSection').style.display = 'block';
+
+            // Atualizar KPIs
+            document.getElementById('kpiTotal').textContent = stats.total;
+            document.getElementById('kpiSaude').textContent = stats.percentualSaudaveis + '%';
+            document.getElementById('kpiSaudeText').textContent = `${stats.saudaveis} saudáveis`;
+            document.getElementById('kpiAccuracy').textContent = stats.acuraciaMedia;
+            document.getElementById('kpiDoentes').textContent = stats.doentes;
+
+            // Atualizar gráficos
+            chartsManager.updateAllCharts(analises, stats);
+
+            // Atualizar tabela
+            const ultimas = dataManager.getUltimasAnalises(10);
+            const tbody = document.getElementById('tabelaBody');
+            tbody.innerHTML = ultimas.map(a => `
+                <tr>
+                    <td>${formatarData(a.timestamp)}</td>
+                    <td>${truncarTexto(a.nomeArquivo, 20)}</td>
+                    <td>
+                        <span class="status-badge ${a.categoria === 'Saudável' ? 'status-health' : 'status-sick'}">
+                            ${a.categoria}
+                        </span>
+                    </td>
+                    <td>${formatarPercentual(a.acuracia)}</td>
+                    <td>${a.cultura || '-'}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Navegação
+        function mostrarSecao(secao) {
+            document.getElementById('kpiContainer').style.display = 
+                secao === 'dashboard' ? 'grid' : 'none';
+            document.getElementById('chartsSection').style.display = 
+                secao === 'dashboard' ? 'block' : 'none';
+            document.getElementById('tableSection').style.display = 
+                secao === 'analises' ? 'block' : 'none';
+            document.getElementById('importSection').style.display = 
+                secao === 'import' ? 'block' : 'none';
+        }
+
+        // Exportar CSV
+        function exportarCSV() {
+            const analises = dataManager.getAllAnalises();
+            if (analises.length === 0) {
+                alert('Nenhuma análise para exportar');
+                return;
+            }
+            
+            const csv = csvService.exportToCSV(analises);
+            csvService.downloadCSV(csv);
+        }
+
+        // Import CSV
+        async function abrirImportCSV() {
+            try {
+                csvResultadoImport = await csvService.showImportDialog();
+                document.getElementById('validCount').textContent = csvResultadoImport.validas.length;
+                document.getElementById('invalidCount').textContent = csvResultadoImport.invalidas.length;
+                document.getElementById('importProgressDiv').style.display = 'block';
+            } catch (error) {
+                alert('Erro: ' + error.message);
+            }
+        }
+
+        // Confirmar import
+        async function confirmarImportCSV() {
+            if (!csvResultadoImport) return;
+
+            try {
+                const resultado = await dataManager.importFromJSON(csvResultadoImport.validas);
+                alert(`Importação concluída!\n✓ Importados: ${resultado.sucessos}\n✗ Erros: ${resultado.erros}`);
+                document.getElementById('importProgressDiv').style.display = 'none';
+                mostrarSecao('dashboard');
+            } catch (error) {
+                alert('Erro ao importar: ' + error.message);
+            }
+        }
+
+        // Voltar
+        function voltar() {
+            window.location.href = '../index.html';
+        }
+    </script>
+</body>
+</html>

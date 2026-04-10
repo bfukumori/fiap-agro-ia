@@ -68,15 +68,31 @@
       <div class="card">
         <div class="history-header">
           <h3>Histórico de Análises</h3>
-          <button
-            class="btn btn-secondary btn-sm"
-            type="button"
-            onclick="exportCSV()"
-            id="btnExport"
-            disabled
-          >
-            📥 Exportar (.CSV)
-          </button>
+          <div class="button-group">
+            <button
+              class="btn btn-secondary btn-sm"
+              type="button"
+              onclick="importarCSV()"
+            >
+              📤 Importar CSV
+            </button>
+            <button
+              class="btn btn-secondary btn-sm"
+              type="button"
+              onclick="exportCSV()"
+              id="btnExport"
+              disabled
+            >
+              📥 Exportar CSV
+            </button>
+            <button
+              class="btn btn-primary btn-sm"
+              type="button"
+              onclick="abrirDashboard()"
+            >
+              📊 Dashboard
+            </button>
+          </div>
         </div>
         <div id="history-log" class="result-log">
           <p class="empty-state">Nenhuma imagem analisada ainda.</p>
@@ -86,6 +102,23 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    
+    <!-- Papa Parse para CSV -->
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3/dist/chart.min.js"></script>
+    
+    <!-- FASE 1: Fundação de Dados -->
+    <script src="src/data/schemas.js"></script>
+    <script src="src/services/indexedDB.js"></script>
+    <script src="src/data/dataManager.js"></script>
+    
+    <!-- FASE 2: Integração CSV -->
+    <script src="src/data/csvService.js"></script>
+    
+    <!-- Utils & Components -->
+    <script src="src/utils/formatters.js"></script>
+    <script src="src/components/charts.js"></script>
+    
     <script src="script.js"></script>
   </body>
 </html>
